@@ -1,0 +1,27 @@
+{
+  "name": "server",
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -b",
+    "compile": "bun run native && bun build --compile --minify ./src/main.ts --outfile server",
+    "dev": "bun run native && bun run --hot src/main.ts",
+    "native": "swiftc native/main.swift -o native/flyme-webkit",
+    "start": "bun run dist/index.mjs"
+  },
+  "dependencies": {
+    "@flyme-archive/db": "workspace:*",
+    "@flyme-archive/env": "workspace:*",
+    "dotenv": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "^4.13.5",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@flyme-archive/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "tsdown": "^0.22.14",
+    "typescript": "catalog:"
+  }
+}

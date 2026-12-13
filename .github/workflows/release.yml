@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    name: macOS (Apple Silicon)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify
+        run: bun run verify
+
+      # 版本号分散在三处，发布前必须一致，否则会出现「应用显示 v0.2.0、更新清单是 0.2.1」。
+      - name: Check version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg="$(node -p "require('./package.json').version")"
+          cfg="$(sed -nE 's/^[[:space:]]*version: "([^"]+)",.*/\1/p' apps/desktop/electrobun.config.ts | head -1)"
+          web="$(sed -nE 's/.*appVersion = "([^"]+)".*/\1/p' apps/web/src/app-config.ts | head -1)"
+          echo "tag=$tag package.json=$pkg electrobun.config.ts=$cfg app-config.ts=$web"
+          if [ "$tag" != "$pkg" ] || [ "$pkg" != "$cfg" ] || [ "$pkg" != "$web" ]; then
+            echo "::error::版本号不一致，请同步 package.json、electrobun.config.ts、app-config.ts"
+            exit 1
+          fi
+
+      - name: Build stable app
+        run: bun run build:desktop
+
+      - name: Check artifacts
+        run: |
+          uname -m
+          if ! ls apps/desktop/artifacts/macos-arm64-*.dmg >/dev/null 2>&1; then
+            echo "::error::没有生成 arm64 产物。确认 runner 是 Apple Silicon（macos-14），或调整构建架构。"
+            ls -lh apps/desktop/artifacts || true
+            exit 1
+          fi
+          test -f apps/desktop/artifacts/stable-macos-arm64-update.json
+          (cd apps/desktop/artifacts && shasum -a 256 *.dmg *.tar.zst > SHA256SUMS.txt)
+          ls -lh apps/desktop/artifacts
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: |
+            apps/desktop/artifacts/*.dmg
+            apps/desktop/artifacts/*.tar.zst
+            apps/desktop/artifacts/*-update.json
+            apps/desktop/artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            cat > release-notes.md <<'EOF'
+          macOS（Apple Silicon）安装包。
+
+          - 当前未签名、未公证。首次打开请右键 →「打开」，或到「系统设置 → 隐私与安全性」放行。
+          - 版本变化见仓库的 CHANGELOG.md。
+          - 校验值见 SHA256SUMS.txt。
+          EOF
+            gh release create "$tag" --title "Flyme Archive $tag" --notes-file release-notes.md
+          fi
+          gh release upload "$tag" \
+            apps/desktop/artifacts/*.dmg \
+            apps/desktop/artifacts/*.tar.zst \
+            apps/desktop/artifacts/*-update.json \
+            apps/desktop/artifacts/SHA256SUMS.txt \
+            --clobber
+
+# 只发 macOS。Windows 需要 WebView2 版的原生客户端（apps/server/native 目前只有 Swift），
+# 在此之前构建 Windows 包会得到无法登录的应用，不要加 windows job。

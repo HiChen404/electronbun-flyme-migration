@@ -1,0 +1,6 @@
+{
+  "extends": "@flyme-archive/config/tsconfig.base.json",
+  "compilerOptions": {
+    "strictNullChecks": true
+  }
+}

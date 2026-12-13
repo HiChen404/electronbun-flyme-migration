@@ -1,0 +1,51 @@
+<svg
+  height="1024"
+  viewBox="0 0 1024 1024"
+  width="1024"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Flyme Archive</title>
+  <defs>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="bg"
+      x1="120"
+      x2="900"
+      y1="80"
+      y2="960"
+    >
+      <stop offset="0" stop-color="#159184" />
+      <stop offset="1" stop-color="#0c4f49" />
+    </linearGradient>
+    <clipPath id="photo">
+      <rect height="390" rx="54" width="470" x="292" y="246" />
+    </clipPath>
+  </defs>
+
+  <rect fill="url(#bg)" height="1024" rx="228" width="1024" />
+
+  <g opacity=".38" transform="rotate(-9 527 441)">
+    <rect fill="#fff" height="390" rx="54" width="470" x="292" y="246" />
+  </g>
+
+  <rect fill="#fff" height="390" rx="54" width="470" x="292" y="246" />
+  <g clip-path="url(#photo)">
+    <circle cx="409" cy="349" fill="#1b9a8b" r="36" />
+    <path d="M292 585l143-137 102 94 77-67 148 128v33H292z" fill="#1b9a8b" />
+    <path
+      d="M292 635l162-104 95 62 89-57 124 78v22H292z"
+      fill="#0e6a60"
+      opacity=".94"
+    />
+  </g>
+
+  <circle cx="764" cy="754" fill="#fff" r="146" />
+  <path
+    d="M764 674v154m0 0l-62-62m62 62l62-62"
+    fill="none"
+    stroke="#0e6a60"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="36"
+  />
+</svg>

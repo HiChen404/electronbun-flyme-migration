@@ -1,0 +1,202 @@
+@import "@flyme-archive/ui/globals.css";
+@import "@fontsource-variable/inter/wght.css";
+
+/*
+ * Flyme Archive design tokens.
+ * 规范见 docs/design/DESIGN.md。组件里不要再写死色值和圆角。
+ */
+:root {
+  --background: #f5f6f7;
+  --sidebar: #f0f2f3;
+  --foreground: #15191e;
+  --foreground-secondary: #606873;
+
+  --surface: #ffffff;
+  --surface-foreground: #15191e;
+  --surface-secondary: #f7f8f9;
+  --surface-secondary-foreground: #15191e;
+  --surface-hover: #eef1f2;
+  --surface-tertiary: #eef1f2;
+  --surface-tertiary-foreground: #15191e;
+
+  --muted: #8b929b;
+  --border: #e6e8eb;
+  --separator: #e6e8eb;
+  --default: #eef1f2;
+  --default-foreground: #414952;
+
+  --accent: #165b48;
+  --accent-foreground: #ffffff;
+  --accent-soft: #e2efe9;
+  --success: #2d9164;
+  --success-foreground: #ffffff;
+  --warning: #a17c32;
+  --warning-foreground: #ffffff;
+  --danger: #c94d4d;
+  --danger-foreground: #ffffff;
+
+  --field-background: #f7f8f9;
+  --field-foreground: #15191e;
+  --field-placeholder: #8b929b;
+  --field-border: transparent;
+
+  --overlay: #ffffff;
+  --overlay-foreground: #15191e;
+  --backdrop: rgb(21 25 30 / 38%);
+  --focus: var(--accent);
+
+  --radius: 0.5rem;
+  --field-radius: 0.625rem;
+  --hero-arc-opacity: 1;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-nav: 10px;
+
+  --surface-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.04);
+  --overlay-shadow:
+    0 2px 6px rgb(15 23 42 / 0.06), 0 24px 48px rgb(15 23 42 / 0.12);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0f1312;
+  --sidebar: #0b0f0e;
+  --foreground: #edf1ef;
+  --foreground-secondary: #a3adaa;
+
+  --surface: #161b1a;
+  --surface-foreground: #edf1ef;
+  --surface-secondary: #1b211f;
+  --surface-secondary-foreground: #edf1ef;
+  --surface-hover: #212824;
+  --surface-tertiary: #212824;
+  --surface-tertiary-foreground: #edf1ef;
+
+  --muted: #7f8a86;
+  --border: #262d2b;
+  --separator: #232a28;
+  --default: #212824;
+  --default-foreground: #cdd5d1;
+
+  --accent: #4fa98d;
+  --accent-foreground: #07120e;
+  --accent-soft: #16302a;
+  --success: #48b98b;
+  --success-foreground: #06120d;
+  --warning: #d2a85c;
+  --warning-foreground: #191105;
+  --danger: #e2827d;
+  --danger-foreground: #1d0707;
+
+  --field-background: #1b211f;
+  --field-foreground: #edf1ef;
+  --field-placeholder: #76817d;
+
+  --overlay: #161b1a;
+  --overlay-foreground: #edf1ef;
+  --backdrop: rgb(6 9 8 / 62%);
+
+  --hero-arc-opacity: 0.6;
+  --surface-shadow: 0 0 0 1px rgb(255 255 255 / 0.03);
+  --overlay-shadow: 0 2px 6px rgb(0 0 0 / 0.4), 0 24px 48px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-feature-settings:
+    "cv05" 1,
+    "ss03" 1;
+  -webkit-font-smoothing: antialiased;
+  color: var(--foreground);
+  background: var(--background);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+/* 主滚动区：细滚动条，避免和弹层交互冲突，只作用于主内容容器 */
+.app-scroll {
+  scrollbar-color: color-mix(in oklab, var(--foreground) 16%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+/*
+ * HeroUI 组件微调。
+ * 这些规则不放进 layer，确保覆盖 HeroUI 自带的 components / utilities 层。
+ */
+.button {
+  border-radius: var(--radius-control);
+}
+
+.button--sm {
+  border-radius: var(--radius-nav);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.card--transparent,
+.card--tertiary {
+  border-color: transparent;
+}
+
+.alert {
+  border-radius: var(--radius-control);
+}
+
+.alert-dialog__dialog,
+.modal__dialog,
+.drawer__dialog,
+.sheet__dialog {
+  border-radius: var(--radius-card);
+}
+
+.chip {
+  padding-inline: 8px;
+  border-radius: 999px;
+}
+
+.checkbox__control,
+.checkbox__control::before {
+  border-radius: 5px;
+}
+
+.table {
+  border-radius: var(--radius-card);
+}
+
+.search-field__group,
+.input {
+  border-radius: var(--field-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

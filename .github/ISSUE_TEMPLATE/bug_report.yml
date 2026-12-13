@@ -1,0 +1,53 @@
+name: 问题反馈
+description: 报告可复现的缺陷或异常行为
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请不要粘贴 Cookie、token、真实相册链接、临时下载地址或包含个人路径的完整日志。
+        安全问题请使用 GitHub Security Advisory 私下报告。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 说明实际结果，以及你期望的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开应用
+        2. 连接 Flyme
+        3. 选择相册并开始下载
+        4. 看到错误
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本
+      description: 可在应用信息或安装包文件名中找到。
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS 版本和芯片
+      placeholder: macOS 14.6 / Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 已脱敏的日志或截图
+      description: 请先删除登录信息、相册链接和个人路径。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已移除 Cookie、token、真实相册链接和个人路径。
+          required: true
